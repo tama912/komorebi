@@ -1,0 +1,63 @@
+/* 設定の1行。全行がこの同一レイアウト。Apple Settings と同じ設計。 */
+.cell {
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 58px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 var(--space-4); /* 左右16pxで統一 */
+}
+
+.cell[data-interactive] {
+  cursor: pointer;
+}
+
+/* 左：アイコン＋タイトル（完全中央揃え）。 */
+.left {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  min-width: 0;
+}
+
+.icon {
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-primary);
+  background: var(--color-primary-tint);
+}
+
+.title {
+  font-size: var(--text-body);
+  letter-spacing: 0.01em;
+  color: var(--color-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 右：toggle / value / chevron。縦中央・右端で一直線。 */
+.right {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+/* 区切り線：全セル同じインセット（タイトル開始位置）から右端まで。最後のセルには無し。
+   position:absolute の基準はセルの padding box。left = 16 + icon30 + gap13 = 59px。 */
+.cell:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: calc(var(--space-4) + 30px + 13px);
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: var(--color-hairline);
+}

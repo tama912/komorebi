@@ -1,0 +1,44 @@
+.screen {
+  position: relative;
+  max-width: var(--content-max);
+  min-height: 100%;
+  margin: 0 auto;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(180deg, #eef4f8 0%, #f4f8fb 100%);
+}
+
+.back {
+  position: absolute;
+  top: var(--safe-top);
+  left: var(--space-2);
+  z-index: 2;
+  min-width: var(--tap-min);
+  min-height: var(--tap-min);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: transparent;
+  color: var(--color-text-soft);
+  font-size: var(--text-title);
+  cursor: pointer;
+}
+
+.body {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-6);
+}
+
+.note {
+  text-align: center;
+  font-family: var(--font-rounded);
+  font-size: var(--text-lead);
+  line-height: 1.9;
+  letter-spacing: 0.02em;
+  color: var(--color-text-soft);
+}

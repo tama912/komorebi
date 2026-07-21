@@ -1,0 +1,286 @@
+/* 一枚の朝の情景（絵本の1ページ）。画面いっぱいが朝。 */
+.screen {
+  position: relative;
+  max-width: var(--content-max);
+  min-height: 100%;
+  margin: 0 auto;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(180deg, #dbe9f5 0%, #e7f1f9 52%, #eef5fb 100%);
+}
+
+/* ---------------- 情景（full-bleed の朝） ---------------- */
+
+.scene {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  /* 情景がいちばん最初に、静かに現れる */
+  animation: scene-in 1200ms var(--ease-calm) both;
+}
+
+@keyframes scene-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* 朝の空（呼吸画面と同じマスター）。木漏れ日・光条が出るよう上寄せ。 */
+.sceneSky {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center top;
+  background-repeat: no-repeat;
+}
+
+/* 情景の光と余白：
+   ・上に木漏れ日の暖かい光
+   ・全体をほんの少し明るく澄ませ、言葉が浮かぶ余白をつくる
+   ・下はやわらかなMorning Blueへ沈め、ハルが眠る場所にする
+   ごくゆっくり呼吸して、情景が静かに息づく。 */
+.sceneLight {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      120% 60% at 14% -6%,
+      rgba(255, 250, 230, 0.66) 0%,
+      rgba(255, 250, 230, 0) 46%
+    ),
+    radial-gradient(
+      92% 60% at 88% -4%,
+      rgba(214, 236, 250, 0.4) 0%,
+      rgba(214, 236, 250, 0) 52%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(240, 247, 252, 0.32) 0%,
+      rgba(232, 243, 251, 0) 26%,
+      rgba(223, 236, 248, 0) 60%,
+      rgba(221, 233, 245, 0.86) 100%
+    );
+  animation: scene-breathe 10s ease-in-out infinite;
+}
+
+@keyframes scene-breathe {
+  0%,
+  100% {
+    opacity: 0.86;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* 光の粒：画面全体を、下から上へ静かに昇って消える。 */
+.glints {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.glintWrap {
+  position: absolute;
+  will-change: transform;
+}
+
+.glint {
+  display: block;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 252, 242, 1) 0%,
+    rgba(255, 246, 224, 0.7) 40%,
+    rgba(255, 244, 220, 0) 72%
+  );
+  opacity: 0;
+  will-change: transform, opacity;
+  animation-name: glint-rise;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+/* 固定値だけの上昇（var()を使わない＝WebKit/iOSでも確実に動く）。 */
+@keyframes glint-rise {
+  0% {
+    opacity: 0;
+    transform: translateY(0) scale(0.5);
+  }
+  20% {
+    opacity: 1;
+  }
+  70% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-130px) scale(1.15);
+  }
+}
+
+/* 戻る（情景の上） */
+.back {
+  position: absolute;
+  top: var(--safe-top);
+  left: var(--space-2);
+  z-index: 2;
+  min-width: var(--tap-min);
+  min-height: var(--tap-min);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: transparent;
+  color: var(--color-text-soft);
+  font-size: var(--text-title);
+  cursor: pointer;
+  animation: scene-in 1200ms var(--ease-calm) both;
+}
+
+/* ---------------- 言葉（情景の中に、詩のように） ---------------- */
+
+.content {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: calc(var(--safe-top) + var(--space-7)) var(--space-6)
+    calc(var(--safe-bottom) + var(--space-6));
+}
+
+/* 段階表示に使う共通の「ふわっと上がる」動き（派手にしない）。 */
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.lead {
+  margin-top: var(--space-8);
+  /* 言葉が、情景の次にそっと現れる */
+  animation: rise-in 900ms var(--ease-calm) both;
+  animation-delay: 340ms;
+}
+
+.eyebrow {
+  font-family: var(--font-rounded);
+  font-size: var(--text-caption);
+  font-weight: 500;
+  color: var(--color-text-muted);
+  letter-spacing: 0.18em;
+}
+
+.phrase {
+  margin-top: var(--space-4);
+  font-family: var(--font-rounded);
+  font-size: var(--text-hero);
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 0.01em;
+  /* ホームのヒーロー画像に焼き込まれた挨拶文と同じMorningのインクブルー */
+  color: #3f5f88;
+}
+
+/* 空模様のグリフはそっと添えるだけ。小さめ・下寄せ。 */
+.glyph {
+  margin-right: 0.32em;
+  font-size: 0.8em;
+  vertical-align: 0.04em;
+}
+
+.message {
+  margin-top: var(--space-6);
+  white-space: pre-line; /* \n で改行 */
+  font-size: var(--text-lead);
+  line-height: 2.15;
+  letter-spacing: 0.03em;
+  color: var(--color-text-soft);
+}
+
+/* ---------------- ハル（情景の一部・光に包まれて眠る） ---------------- */
+
+.haru {
+  position: relative;
+  margin-top: auto; /* 情景の下の方へ、そっと沈める */
+  padding-top: var(--space-8);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+  animation: rise-in 1000ms var(--ease-calm) both;
+  animation-delay: 720ms;
+}
+
+/* ハルの背後に、暖かな朝のにじみ。眠るハルが光に包まれる。 */
+.haru::before {
+  content: "";
+  position: absolute;
+  top: var(--space-6);
+  left: 50%;
+  width: 260px;
+  height: 168px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 249, 232, 0.6) 0%,
+    rgba(255, 249, 232, 0) 68%
+  );
+  pointer-events: none;
+  z-index: -1;
+}
+
+.haruWord {
+  font-family: var(--font-rounded);
+  font-size: var(--text-title);
+  /* タイトルと同じMorningのインクブルーで揃える */
+  color: #3f5f88;
+  letter-spacing: 0.08em;
+}
+
+/* ---------------- CTA（情景の足もとに、静かに） ---------------- */
+
+.actions {
+  margin-top: var(--space-8);
+  animation: rise-in 1000ms var(--ease-calm) both;
+  animation-delay: 940ms;
+}
+
+/* ---------------- 集計が無いときのフォールバック ---------------- */
+
+.empty {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-5);
+  padding: var(--space-6);
+}
+
+/* 動きを減らす設定では、演出はやめて即表示（安心を最優先）。 */
+@media (prefers-reduced-motion: reduce) {
+  .scene,
+  .sceneLight,
+  .back,
+  .lead,
+  .haru,
+  .actions {
+    animation: none !important;
+  }
+}

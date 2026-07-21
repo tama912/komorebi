@@ -1,0 +1,29 @@
+.card {
+  border-radius: var(--radius-lg);
+  padding: var(--space-5);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+}
+
+/* ガラスのような透明感。背景の木漏れ日が透ける。 */
+.glass {
+  background: var(--color-surface-glass);
+  backdrop-filter: blur(18px) saturate(1.1);
+  -webkit-backdrop-filter: blur(18px) saturate(1.1);
+  box-shadow: var(--shadow-soft);
+}
+
+/* 触れるカード（選択肢など）。押すとそっと沈む。 */
+.interactive {
+  cursor: pointer;
+  border: none;
+  width: 100%;
+  text-align: left;
+  transition: transform var(--duration-fast) var(--ease-gentle),
+    box-shadow var(--duration-fast) var(--ease-gentle);
+}
+
+.interactive:active {
+  transform: scale(0.985);
+  box-shadow: var(--shadow-soft);
+}

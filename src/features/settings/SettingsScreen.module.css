@@ -1,0 +1,124 @@
+/* Apple設定風。白背景（ごく淡いMorning Blue）・角丸グループ・薄い区切り・影は最小限。 */
+.page {
+  position: relative;
+  max-width: var(--content-max);
+  min-height: 100%;
+  margin: 0 auto;
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  background: linear-gradient(180deg, #eef4f8 0%, #f4f8fb 100%);
+  padding: 0 var(--space-5) calc(var(--safe-bottom) + var(--space-7));
+}
+
+/* ---------------- ヘッダー ---------------- */
+
+.header {
+  position: relative;
+  padding: calc(var(--safe-top) + var(--space-6)) 0 var(--space-2);
+}
+
+.back {
+  position: absolute;
+  top: var(--safe-top);
+  left: calc(var(--space-2) * -1);
+  min-width: var(--tap-min);
+  min-height: var(--tap-min);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: transparent;
+  color: var(--color-text-soft);
+  font-size: var(--text-title);
+  cursor: pointer;
+}
+
+.title {
+  margin-top: var(--space-5);
+  font-family: var(--font-rounded);
+  font-size: var(--text-hero);
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: #3f5f88;
+}
+
+/* ---------------- グループ（角丸カード） ---------------- */
+
+.group {
+  background: #ffffff;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: 0 1px 5px rgba(84, 118, 148, 0.05);
+}
+
+/* ---------------- 行（セル） ---------------- */
+
+/* セルのレイアウトは SettingsCell.module.css（全行を同一コンポーネントで描画）。
+   ここは右側に差し込むUI（値テキスト・Chevron・トグル）の見た目だけ。 */
+
+.value {
+  font-size: var(--text-body);
+  color: var(--color-text-muted);
+}
+
+.chevron {
+  color: var(--color-text-muted);
+  opacity: 0.7;
+}
+
+/* ---------------- トグル ---------------- */
+
+.switch {
+  width: 46px;
+  height: 28px;
+  border-radius: var(--radius-pill);
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  background: #d5dde6;
+  transition: background var(--duration-fast) var(--ease-gentle);
+}
+
+.switchOn {
+  background: var(--color-primary);
+}
+
+.knob {
+  display: block;
+  width: 24px;
+  height: 24px;
+  margin: 2px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.18);
+  transition: transform var(--duration-fast) var(--ease-gentle);
+}
+
+.switchOn .knob {
+  transform: translateX(18px);
+}
+
+/* ---------------- アプリ情報 ---------------- */
+
+.appInfo {
+  margin-top: var(--space-3);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.appName {
+  font-family: var(--font-rounded);
+  font-size: var(--text-body);
+  letter-spacing: 0.14em;
+  color: var(--color-text-muted);
+}
+
+.appMeta {
+  font-size: var(--text-caption);
+  letter-spacing: 0.04em;
+  color: var(--color-text-muted);
+}

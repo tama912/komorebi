@@ -1,0 +1,122 @@
+/* 履歴のフレーム。白背景（ごく淡いMorning Blue）。固定ナビ分の余白を確保。 */
+.page {
+  position: relative;
+  max-width: var(--content-max);
+  min-height: 100%;
+  margin: 0 auto;
+  overflow-x: hidden;
+  background: linear-gradient(180deg, #eef4f8 0%, #f4f8fb 100%);
+  padding-bottom: calc(66px + var(--safe-bottom) + var(--space-5));
+}
+
+/* 大きめの見出し（Appleのラージタイトル風）。 */
+.header {
+  padding: calc(var(--safe-top) + var(--space-7)) var(--space-6) var(--space-5);
+}
+
+.title {
+  font-family: var(--font-rounded);
+  font-size: var(--text-hero);
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: #3f5f88;
+}
+
+/* リスト（縦のみ・広い余白）。 */
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: 0 var(--space-5);
+}
+
+/* カードは、そっと少しずつ現れる（派手にしない）。 */
+.list > * {
+  animation: history-in 620ms var(--ease-calm) both;
+}
+.list > *:nth-child(1) {
+  animation-delay: 40ms;
+}
+.list > *:nth-child(2) {
+  animation-delay: 100ms;
+}
+.list > *:nth-child(3) {
+  animation-delay: 160ms;
+}
+.list > *:nth-child(4) {
+  animation-delay: 220ms;
+}
+.list > *:nth-child(5) {
+  animation-delay: 280ms;
+}
+
+@keyframes history-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ---------------- 空状態（これから始まる感じ） ---------------- */
+
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  min-height: 60vh;
+  padding: var(--space-8) var(--space-6);
+  animation: history-in 800ms var(--ease-calm) both;
+}
+
+.emptyHaru {
+  position: relative;
+  margin-bottom: var(--space-6);
+}
+
+/* HARUの背後に、暖かなにじみ。 */
+.emptyHaru::before {
+  content: "";
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  width: 220px;
+  height: 150px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 249, 232, 0.5) 0%,
+    rgba(255, 249, 232, 0) 68%
+  );
+  pointer-events: none;
+  z-index: -1;
+}
+
+.emptyMain {
+  font-family: var(--font-rounded);
+  font-size: var(--text-title);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: #3f5f88;
+}
+
+.emptySub {
+  margin-top: var(--space-3);
+  font-size: var(--text-lead);
+  line-height: 1.8;
+  letter-spacing: 0.02em;
+  color: var(--color-text-soft);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .list > *,
+  .empty {
+    animation: none !important;
+  }
+}

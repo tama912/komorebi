@@ -1,0 +1,89 @@
+/**
+ * komorebi — Global base styles
+ *
+ * リセットは最小限。世界観（余白・空気感）を壊さないことを最優先する。
+ */
+
+@import "./tokens.css";
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+/* 常にライト（Morning Blue）。OSがダークでもネイティブUI（タップ光沢・スクロールバー・
+   フォーム部品）が暗転しないよう固定する。ダークテーマは今回は提供しない。 */
+html {
+  color-scheme: light;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+
+  /* 朝の光が窓から差し込む背景。真っ白ではなく、ほのかな色をのせる。 */
+  background-image:
+    radial-gradient(
+      120% 80% at 78% -10%,
+      var(--color-light-glow) 0%,
+      rgba(253, 246, 230, 0) 46%
+    ),
+    radial-gradient(
+      90% 60% at 12% 8%,
+      var(--color-primary-tint) 0%,
+      rgba(232, 241, 247, 0) 52%
+    ),
+    linear-gradient(180deg, var(--color-bg) 0%, var(--color-bg-warm) 100%);
+  background-attachment: fixed;
+}
+
+/* 見出しの余計な余白を消し、余白はレイアウト側で明示的に持たせる */
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+button {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+
+/* タップ時の青いハイライトを消して、静かな操作感にする */
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* フォーカスはキーボード操作時のみ、やさしく表示 */
+:focus-visible {
+  outline: 2px solid var(--color-primary-soft);
+  outline-offset: 3px;
+  border-radius: var(--radius-sm);
+}
+
+/* 動きを控えたい人には敬意を払う（速く動かさない哲学とも一致） */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}

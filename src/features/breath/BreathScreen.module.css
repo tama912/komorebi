@@ -1,0 +1,306 @@
+/* 画面の枠（開発時は中央480px・実機iPhoneには影響しない）。 */
+.screen {
+  position: relative;
+  max-width: var(--content-max);
+  min-height: 100%;
+  margin: 0 auto;
+  overflow: hidden;
+
+  display: flex;
+  flex-direction: column;
+
+  /* 画像読み込み前のフォールバック（Morning Blue） */
+  background: linear-gradient(178deg, #b7d6f0 0%, #cce3f7 46%, #e6f1fa 100%);
+
+  opacity: 1;
+  transition: opacity 800ms var(--ease-calm);
+}
+
+/* 終了：そのまま質問画面へフェード */
+.screen[data-stage="leaving"] {
+  opacity: 0;
+}
+
+/* ---------------- 背景（公式マスター画像・静止） ---------------- */
+
+.sky {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-size: cover;
+  background-position: center top;
+  background-repeat: no-repeat;
+}
+
+/* 画面全体の明るさ（吸うと少し明るく／吐くと少し静かに）。背景の上にそっと。 */
+.veil {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition-property: opacity;
+  transition-timing-function: var(--ease-breath);
+  will-change: opacity;
+  background: radial-gradient(
+    120% 82% at 50% 40%,
+    rgba(255, 249, 233, 0.9) 0%,
+    rgba(255, 249, 233, 0) 68%
+  );
+}
+
+/* ---------------- ランダムな葉（背景・毎回違う朝） ---------------- */
+
+.leaves {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  /* 呼吸に合わせて、中心から少し外へ広がる／戻る */
+  transform-origin: center;
+  transition-property: transform;
+  transition-timing-function: var(--ease-breath);
+  will-change: transform;
+}
+
+/* 一枚の葉。基準の回転を保ったまま、ゆっくり揺れる（transformのみで軽量）。 */
+.leaf {
+  position: absolute;
+  display: block;
+  will-change: transform;
+  transform: rotate(var(--rot));
+  animation-name: leaf-sway;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+.leaf img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@keyframes leaf-sway {
+  0%,
+  100% {
+    transform: rotate(calc(var(--rot) - 4deg)) translate(0, 0);
+  }
+  50% {
+    transform: rotate(calc(var(--rot) + 11deg)) translate(var(--sway), -13px);
+  }
+}
+
+/* ---------------- 光の粒（葉と連動して呼吸する） ---------------- */
+
+.sparks {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  /* 葉と同じ：呼吸に合わせて中心から広がる／戻る */
+  transform-origin: center;
+  transition-property: transform, opacity;
+  transition-timing-function: var(--ease-breath);
+  will-change: transform, opacity;
+}
+
+/* 粒ごとの「向き・距離・明るさ」はこの外側要素の静的な transform / opacity で付ける。
+   こうすることで @keyframes 側は固定値だけになり、WebKit/iOSでも確実に動く。 */
+.sparkWrap {
+  position: absolute;
+  will-change: transform;
+}
+
+/* 一粒の光。暖かい白のやわらかな点。下から上へ昇りながら現れて消える。 */
+.spark {
+  display: block;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 252, 242, 1) 0%,
+    rgba(255, 246, 224, 0.7) 40%,
+    rgba(255, 244, 220, 0) 72%
+  );
+  opacity: 0;
+  will-change: transform, opacity;
+  animation-name: spark-rise;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+/* 固定値だけの上昇。距離・向き・明るさは外側(.sparkWrap)が担う。
+   両端で透明になるのでループの切れ目は見えない。var()は一切使わない。 */
+@keyframes spark-rise {
+  0% {
+    opacity: 0;
+    transform: translateY(0) scale(0.5);
+  }
+  18% {
+    opacity: 1;
+  }
+  65% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-170px) scale(1.2);
+  }
+}
+
+/* この画面の「呼吸に寄り添う静かな動き」は体験の核。
+   OSの Reduce Motion がオンでも、粒と葉だけは動かし続ける（共通の一括停止を上書き）。
+   .spark / .leaf は `*` より詳細度が高いので、!important 同士でもこちらが勝つ。 */
+@media (prefers-reduced-motion: reduce) {
+  .spark {
+    animation-name: spark-rise !important;
+    animation-duration: 5.5s !important;
+    animation-timing-function: ease-in-out !important;
+    animation-iteration-count: infinite !important;
+  }
+  .leaf {
+    animation-name: leaf-sway !important;
+    animation-duration: 6.5s !important;
+    animation-timing-function: ease-in-out !important;
+    animation-iteration-count: infinite !important;
+  }
+  .leaves,
+  .sparks {
+    transition-duration: 3800ms !important;
+  }
+}
+
+/* ---------------- 前景 ---------------- */
+
+.content {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: calc(var(--safe-top) + var(--space-7)) var(--space-5)
+    calc(var(--safe-bottom) + var(--space-5));
+}
+
+/* 最初だけの言葉。読ませない。呼吸へ集中できるよう、そっと消える。 */
+.cue {
+  height: var(--space-7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 1600ms var(--ease-calm);
+}
+
+.cueText {
+  font-size: var(--text-lead);
+  font-weight: 500;
+  color: var(--color-primary);
+  letter-spacing: 0.14em;
+  animation: cue-fade 900ms var(--ease-calm) both;
+}
+
+@keyframes cue-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* ---------------- 中央の呼吸する光 ---------------- */
+
+.stage {
+  flex: 1;
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.rotate {
+  width: 352px;
+  height: 352px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 呼吸に合わせて大きく広がる・静まる。吸い切り／吐き切りで緩んで止まる。 */
+.light {
+  position: relative;
+  width: 344px;
+  height: 344px;
+  transition-property: transform;
+  transition-timing-function: var(--ease-breath);
+  will-change: transform;
+  filter: blur(0.5px);
+}
+
+/* 中央の光と、外へ広がる同心円リング（波紋のように静か） */
+.core,
+.ring1,
+.ring2,
+.ring3 {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+
+/* 中心のやわらかな光。白ではなく、ごく薄い朝日色から朝の青へ。 */
+.core {
+  width: 170px;
+  height: 170px;
+  background: radial-gradient(
+    circle at 50% 44%,
+    rgba(255, 250, 237, 0.96) 0%,
+    rgba(252, 246, 235, 0.82) 26%,
+    rgba(226, 240, 250, 0.66) 52%,
+    rgba(206, 230, 246, 0) 76%
+  );
+}
+
+.ring1 {
+  width: 226px;
+  height: 226px;
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0) 56%,
+    rgba(255, 255, 255, 0.66) 69%,
+    rgba(255, 255, 255, 0) 83%
+  );
+}
+
+.ring2 {
+  width: 288px;
+  height: 288px;
+  background: radial-gradient(
+    circle,
+    rgba(233, 245, 253, 0) 62%,
+    rgba(233, 245, 253, 0.5) 73%,
+    rgba(233, 245, 253, 0) 85%
+  );
+}
+
+.ring3 {
+  width: 344px;
+  height: 344px;
+  background: radial-gradient(
+    circle,
+    rgba(216, 236, 250, 0) 66%,
+    rgba(216, 236, 250, 0.4) 76%,
+    rgba(216, 236, 250, 0) 87%
+  );
+}
+
+/* ---------------- 画面下のハル ---------------- */
+
+/* 画面下中央。ハルは公式コンポーネントに任せる（影・光は素材内蔵）。 */
+.haruSlot {
+  align-self: center;
+  display: flex;
+  justify-content: center;
+}

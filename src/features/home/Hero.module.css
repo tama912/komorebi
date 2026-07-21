@@ -1,0 +1,66 @@
+.wrap {
+  position: relative;
+}
+
+/* 上部の空色ヘッダー帯（前回同様の背景）。独立した帯として置き、下に原画が続く。 */
+.bar {
+  display: grid;
+  grid-template-columns: var(--tap-min) 1fr var(--tap-min);
+  align-items: center;
+  padding-top: var(--safe-top);
+  padding-inline: var(--space-4);
+  min-height: calc(var(--safe-top) + 54px);
+  background: linear-gradient(180deg, #bcdcee 0%, #d0e6f2 100%);
+}
+
+.brand {
+  grid-column: 2;
+  text-align: center;
+  font-family: var(--font-rounded);
+  font-size: 19px;
+  font-weight: 500;
+  letter-spacing: 0.26em;
+  color: var(--color-text);
+}
+
+.settings {
+  grid-column: 3;
+  justify-self: end;
+  width: var(--tap-min);
+  height: var(--tap-min);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: transparent;
+  color: var(--color-text-soft);
+  cursor: pointer;
+  transition: transform var(--duration-fast) var(--ease-gentle);
+}
+
+.settings:active {
+  transform: scale(0.92);
+}
+
+/* 原画（加工なし・くっきり）。 */
+.hero {
+  position: relative;
+}
+
+.image {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* 下端をページ背景へそっと溶け込ませる（強い境界を作らない） */
+.hero::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 18px;
+  background: linear-gradient(180deg, rgba(238, 244, 248, 0) 0%, #eef4f8 100%);
+  pointer-events: none;
+}

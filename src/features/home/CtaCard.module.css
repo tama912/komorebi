@@ -1,0 +1,67 @@
+.card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  width: 100%;
+  text-align: left;
+  border: none;
+  cursor: pointer;
+
+  padding: var(--space-6) var(--space-4);
+  border-radius: var(--radius-lg);
+  /* 控えめな青のグラデーション（強くしない） */
+  background: linear-gradient(135deg, #7aa6c9 0%, #6193bd 100%);
+  box-shadow: var(--shadow-soft);
+
+  transition: transform var(--duration-fast) var(--ease-gentle);
+}
+
+.card:active {
+  transform: scale(0.99);
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-family: var(--font-rounded);
+  font-size: var(--text-caption);
+  color: rgba(255, 255, 255, 0.9);
+  letter-spacing: var(--tracking-wide);
+}
+
+.title {
+  font-family: var(--font-rounded);
+  font-size: 23px;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+.note {
+  font-size: var(--text-caption);
+  color: rgba(255, 255, 255, 0.82);
+  line-height: 1.5;
+}
+
+/* 右の白い丸ボタン（矢印は青） */
+.arrow {
+  flex-shrink: 0;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 16px rgba(52, 66, 79, 0.14);
+}

@@ -1,0 +1,81 @@
+/* 角丸・白背景・ごく薄い影・広い余白。Apple Journal のように静かに。 */
+.card {
+  width: 100%;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-5) var(--space-5) calc(var(--space-5) + 2px);
+  border: none;
+  cursor: pointer;
+  border-radius: var(--radius-lg);
+  background: #ffffff;
+  box-shadow: 0 4px 16px rgba(84, 118, 148, 0.06);
+  transition: transform var(--duration-fast) var(--ease-gentle);
+}
+
+.card:active {
+  transform: scale(0.99);
+}
+
+.date {
+  font-family: var(--font-rounded);
+  font-size: var(--text-caption);
+  color: var(--color-text-muted);
+  letter-spacing: 0.1em;
+}
+
+/* 気分＋診断タイトル */
+.headline {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.face {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.diag {
+  font-family: var(--font-rounded);
+  font-size: var(--text-lead);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  /* home/result と同じ Morning のインクブルー */
+  color: #3f5f88;
+}
+
+/* ラベル＋中身の小さなセクション */
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.label {
+  font-family: var(--font-rounded);
+  font-size: var(--text-caption);
+  letter-spacing: 0.08em;
+  color: var(--color-primary); /* Morning Blue アクセント */
+}
+
+.value {
+  font-size: var(--text-body);
+  line-height: 1.6;
+  letter-spacing: 0.01em;
+  color: var(--color-text);
+}
+
+.letter {
+  white-space: pre-line; /* 冒頭2行をそのまま */
+  font-size: var(--text-body);
+  line-height: 1.75;
+  letter-spacing: 0.02em;
+  color: var(--color-text-soft);
+}

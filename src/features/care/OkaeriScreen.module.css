@@ -1,0 +1,141 @@
+/* おかえり画面。背景は SeasonBackdrop に任せ、ここは重心と余白だけ。 */
+.screen {
+  position: relative;
+  max-width: var(--content-max);
+  min-height: 100%;
+  margin: 0 auto;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* HARU・メイン・サブ・締めを、ひとつのまとまりに。中央より少し上へ。 */
+.cluster {
+  position: relative;
+  z-index: 1;
+  margin: auto 0; /* 縦中央に置いてから、下の transform で少し上げる */
+  transform: translateY(-34px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 0 var(--space-6);
+  animation: okaeri-in 1000ms var(--ease-calm) both;
+}
+
+@keyframes okaeri-in {
+  from {
+    opacity: 0;
+    transform: translateY(-24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(-34px);
+  }
+}
+
+.haru {
+  position: relative;
+}
+
+/* HARUの背後に、暖かな朝のにじみ。 */
+.haru::before {
+  content: "";
+  position: absolute;
+  top: 4px;
+  left: 50%;
+  width: 240px;
+  height: 156px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 249, 232, 0.55) 0%,
+    rgba(255, 249, 232, 0) 68%
+  );
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* メインメッセージ：重要だが、言い切らない。HARUが静かに話す柔らかさ。 */
+.main {
+  margin-top: var(--space-5);
+  white-space: pre-line;
+  font-family: var(--font-rounded);
+  font-size: var(--text-title);
+  font-weight: 500; /* 一段階弱く */
+  line-height: 1.55;
+  letter-spacing: 0.02em;
+  color: #5f7aa0; /* すこし淡いMorning Blue */
+}
+
+/* サブ：メインとの距離は、いまの空気感を保つ。 */
+.sub {
+  margin-top: var(--space-4);
+  font-size: var(--text-lead);
+  line-height: 1.8;
+  letter-spacing: 0.02em;
+  color: var(--color-text-soft);
+}
+
+/* 締め：署名と最後の言葉を、ひとつのまとまりに（近づける）。 */
+.closing {
+  margin-top: var(--space-6);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+
+/* 署名：目立たせない。手紙の最後にそっと。 */
+.sign {
+  font-family: var(--font-rounded);
+  font-size: var(--text-caption);
+  letter-spacing: 0.14em;
+  color: #97aac6; /* 淡いMorning Blue */
+}
+
+.farewell {
+  font-family: var(--font-rounded);
+  font-size: var(--text-body);
+  letter-spacing: 0.08em;
+  color: var(--color-text-muted);
+}
+
+/* ホームへ：紙の上にそっと置かれたボタン。CTAとして主張させない。 */
+.actions {
+  position: absolute;
+  left: var(--space-6);
+  right: var(--space-6);
+  bottom: calc(var(--safe-bottom) + var(--space-6));
+  z-index: 1;
+  animation: fade-up 1000ms var(--ease-calm) both;
+  animation-delay: 240ms;
+}
+
+.homeBtn {
+  /* ごく薄い影に（紙の上にそっと）。 */
+  box-shadow: 0 2px 10px rgba(84, 118, 148, 0.07) !important;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cluster,
+  .actions {
+    animation: none !important;
+    transform: translateY(-34px);
+  }
+  .actions {
+    transform: none;
+  }
+}

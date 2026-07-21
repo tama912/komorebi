@@ -1,0 +1,89 @@
+/* 静かな法務ページ。白背景（ごく淡いMorning Blue）・広い余白・ゆっくり読める。 */
+.page {
+  position: relative;
+  max-width: var(--content-max);
+  min-height: 100%;
+  margin: 0 auto;
+  overflow-x: hidden;
+  background: linear-gradient(180deg, #eef4f8 0%, #f4f8fb 100%);
+  padding: 0 var(--space-5) calc(var(--safe-bottom) + var(--space-8));
+}
+
+.header {
+  position: relative;
+  padding: calc(var(--safe-top) + var(--space-6)) 0 var(--space-2);
+}
+
+.back {
+  position: absolute;
+  top: var(--safe-top);
+  left: calc(var(--space-2) * -1);
+  min-width: var(--tap-min);
+  min-height: var(--tap-min);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: transparent;
+  color: var(--color-text-soft);
+  font-size: var(--text-title);
+  cursor: pointer;
+}
+
+.title {
+  margin-top: var(--space-5);
+  font-family: var(--font-rounded);
+  font-size: var(--text-title);
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: #3f5f88;
+}
+
+.content {
+  padding-top: var(--space-4);
+}
+
+.intro {
+  font-size: var(--text-body);
+  line-height: 1.95;
+  letter-spacing: 0.02em;
+  color: var(--color-text-soft);
+}
+
+.section {
+  margin-top: var(--space-7);
+}
+
+.heading {
+  font-family: var(--font-rounded);
+  font-size: var(--text-lead);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: #3f5f88;
+}
+
+.body {
+  margin-top: var(--space-3);
+  font-size: var(--text-body);
+  line-height: 1.95;
+  letter-spacing: 0.02em;
+  color: var(--color-text);
+}
+
+.contact {
+  margin-top: var(--space-2);
+  font-size: var(--text-body);
+}
+
+.contact a {
+  color: var(--color-primary);
+  text-decoration: none;
+  letter-spacing: 0.02em;
+}
+
+.updated {
+  margin-top: var(--space-8);
+  font-size: var(--text-caption);
+  letter-spacing: 0.04em;
+  color: var(--color-text-muted);
+}

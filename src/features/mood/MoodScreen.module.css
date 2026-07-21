@@ -1,0 +1,418 @@
+/* 画面の枠。開発時は中央480px（実機iPhoneには影響しない）。 */
+.screen {
+  position: relative;
+  max-width: var(--content-max);
+  min-height: 100%;
+  margin: 0 auto;
+  overflow: hidden;
+
+  /* 気分ごとの「空気」。どの気分でも明るい朝を保つ（暗くしない）。 */
+  --amb-bright: 1;
+  --amb-sat: 1;
+  --warm: 0.62;
+  --cool: 0.32;
+
+  opacity: 1;
+  transition: opacity 500ms var(--ease-calm);
+}
+
+/* 😊 とてもいい：朝日が少し明るく、木漏れ日が少し増える */
+.screen[data-mood="great"] {
+  --amb-bright: 1.05;
+  --amb-sat: 1.05;
+  --warm: 0.95;
+  --cool: 0.3;
+}
+/* 🙂 いい感じ：現在の状態 */
+.screen[data-mood="good"] {
+  --amb-bright: 1;
+  --amb-sat: 1;
+  --warm: 0.62;
+  --cool: 0.32;
+}
+/* 😐 ふつう：光を少し柔らかく */
+.screen[data-mood="normal"] {
+  --amb-bright: 1;
+  --amb-sat: 0.95;
+  --warm: 0.5;
+  --cool: 0.34;
+}
+/* 😔 少しつらい：コントラストを少し下げ、朝日を少し優しく */
+.screen[data-mood="hard"] {
+  --amb-bright: 1.02;
+  --amb-sat: 0.9;
+  --warm: 0.5;
+  --cool: 0.3;
+}
+/* 😴 今日は休みたい：空気を静かに、木漏れ日を落ち着かせる */
+.screen[data-mood="rest"] {
+  --amb-bright: 0.99;
+  --amb-sat: 0.93;
+  --warm: 0.4;
+  --cool: 0.46;
+}
+
+/* 余韻（ありがとう）では、空気を淡いMorning Blueへ静める。
+   木漏れ日は「ほとんど分からない程度」に落とす。 */
+.screen[data-phase="thanks"],
+.screen[data-phase="leaving"] {
+  --amb-bright: 1;
+  --amb-sat: 1;
+  --warm: 0.14;
+  --cool: 0.2;
+}
+
+/* 退場：画面全体をそっとフェードアウト */
+.screen[data-phase="leaving"] {
+  opacity: 0;
+}
+
+/* ---------------- 朝の空気（背景） ---------------- */
+
+.ambient {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  filter: brightness(var(--amb-bright)) saturate(var(--amb-sat));
+  transition: filter 500ms var(--ease-calm);
+}
+
+.sky {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    #d9ebf5 0%,
+    #e9f2f8 44%,
+    #f4f8fb 100%
+  );
+}
+
+/* 余韻の下地：ごく淡いMorning Blue（真っ白にしない）。 */
+.calm {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 700ms var(--ease-calm);
+  background: linear-gradient(180deg, #e5eff7 0%, #d9e7f2 62%, #dce8f3 100%);
+}
+
+.screen[data-phase="thanks"] .calm,
+.screen[data-phase="leaving"] .calm {
+  opacity: 1;
+}
+
+/* 暖かい木漏れ日（朝日）。気分で濃さが変わる。 */
+.komorebiWarm {
+  position: absolute;
+  inset: 0;
+  opacity: var(--warm);
+  transition: opacity 500ms var(--ease-calm);
+  background:
+    radial-gradient(38% 26% at 80% 8%, rgba(253, 246, 230, 0.95) 0%, rgba(253, 246, 230, 0) 62%),
+    radial-gradient(28% 20% at 16% 20%, rgba(253, 244, 224, 0.7) 0%, rgba(253, 244, 224, 0) 60%),
+    radial-gradient(22% 16% at 62% 30%, rgba(255, 249, 232, 0.6) 0%, rgba(255, 249, 232, 0) 60%);
+  animation: komorebi-sway 19s ease-in-out infinite;
+}
+
+/* 葉の緑がほんのり透ける、静かな光 */
+.komorebiCool {
+  position: absolute;
+  inset: 0;
+  opacity: var(--cool);
+  transition: opacity 500ms var(--ease-calm);
+  background:
+    radial-gradient(30% 22% at 24% 12%, rgba(200, 224, 205, 0.55) 0%, rgba(200, 224, 205, 0) 62%),
+    radial-gradient(26% 20% at 88% 34%, rgba(206, 227, 236, 0.5) 0%, rgba(206, 227, 236, 0) 62%);
+  animation: komorebi-sway 23s ease-in-out infinite reverse;
+}
+
+/* 木漏れ日が、ほんの少し揺れる */
+@keyframes komorebi-sway {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-1.5%, 1%, 0) scale(1.03);
+  }
+}
+
+/* ---------------- 前景（内容） ---------------- */
+
+.content {
+  position: relative;
+  z-index: 1;
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: calc(var(--safe-top) + var(--space-3)) var(--space-5)
+    calc(var(--safe-bottom) + var(--space-7));
+  transition: opacity 500ms var(--ease-calm);
+}
+
+/* ハルの一言に切り替わるとき、前景はそっと引く */
+.screen[data-phase="thanks"] .content,
+.screen[data-phase="leaving"] .content {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  min-height: var(--tap-min);
+}
+
+.back {
+  min-width: var(--tap-min);
+  min-height: var(--tap-min);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: transparent;
+  color: var(--color-text-soft);
+  font-size: var(--text-title);
+  cursor: pointer;
+  margin-left: calc(var(--space-2) * -1);
+}
+
+.back:disabled {
+  opacity: 0.35;
+}
+
+.intro {
+  margin-top: var(--space-6);
+  margin-bottom: var(--space-7);
+}
+
+.title {
+  font-family: var(--font-rounded);
+  font-size: var(--text-display);
+  font-weight: 600;
+  color: var(--color-text);
+  letter-spacing: 0.01em;
+}
+
+.sub {
+  margin-top: var(--space-4);
+  font-size: var(--text-lead);
+  color: var(--color-text-soft);
+  line-height: var(--leading-body);
+}
+
+/* ---------------- 気分カード（縦並び・ガラス） ---------------- */
+
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+/* 選択が終わったら、もう触れない */
+.screen:not([data-phase="idle"]) .list {
+  pointer-events: none;
+}
+
+.card {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  width: 100%;
+  text-align: left;
+  padding: var(--space-3) var(--space-4);
+
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  border-radius: var(--radius-lg);
+  /* Appleらしいガラス感 */
+  background: rgba(255, 255, 255, 0.5);
+  backdrop-filter: blur(18px) saturate(1.2);
+  -webkit-backdrop-filter: blur(18px) saturate(1.2);
+  box-shadow:
+    0 4px 14px rgba(84, 118, 148, 0.1),
+    inset 0 1px 1px rgba(255, 255, 255, 0.65);
+
+  cursor: pointer;
+  touch-action: manipulation;
+  transform-origin: center;
+  transition:
+    transform 440ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 300ms var(--ease-gentle),
+    background 400ms var(--ease-gentle),
+    border-color 400ms var(--ease-gentle);
+}
+
+/* 押した瞬間はきびきび沈む */
+.card:active {
+  transform: scale(0.985);
+  transition:
+    transform 130ms ease-out,
+    box-shadow 130ms ease-out;
+}
+
+/* 選択：約105%へスプリング＋Morning Blueの選択状態 */
+.selected {
+  transform: scale(1.05);
+  background:
+    linear-gradient(0deg, rgba(111, 159, 196, 0.16), rgba(111, 159, 196, 0.16)),
+    rgba(255, 255, 255, 0.62);
+  border-color: rgba(111, 159, 196, 0.55);
+  box-shadow:
+    0 8px 22px rgba(84, 118, 148, 0.16),
+    0 0 0 3px rgba(111, 159, 196, 0.22),
+    inset 0 1px 1px rgba(255, 255, 255, 0.7);
+}
+
+/* フェイスのガラス玉 */
+.bead {
+  flex-shrink: 0;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(46% 40% at 37% 25%, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0) 62%),
+    radial-gradient(120% 120% at 50% 28%, rgba(255, 255, 255, 0.5) 0%, rgba(255, 255, 255, 0) 56%),
+    var(--tint);
+  box-shadow:
+    0 2px 5px rgba(52, 66, 79, 0.08),
+    inset 0 1px 1px rgba(255, 255, 255, 0.9),
+    inset 0 -3px 6px rgba(52, 66, 79, 0.05);
+}
+
+.label {
+  flex: 1;
+  font-size: var(--text-lead);
+  font-weight: 500;
+  color: var(--color-text);
+}
+
+.selected .label {
+  color: var(--color-primary-strong);
+  font-weight: 600;
+}
+
+/* 選択時にそっと灯るチェック */
+.check {
+  flex-shrink: 0;
+  display: inline-flex;
+  opacity: 0;
+  transform: scale(0.7);
+  transition:
+    opacity 240ms var(--ease-gentle),
+    transform 360ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.selected .check {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* ---------------- ハルからのひとこと ---------------- */
+
+.thanks {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 600ms var(--ease-calm);
+}
+
+.screen[data-phase="thanks"] .thanks {
+  opacity: 1;
+}
+
+.thanksInner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-5);
+}
+
+.haruWrap {
+  width: 92px;
+  height: 92px;
+  border-radius: 50%;
+  overflow: hidden;
+  transform: scale(0.92);
+  transition: transform 660ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.haruWrap svg {
+  display: block;
+}
+
+.screen[data-phase="thanks"] .haruWrap {
+  transform: scale(1);
+}
+
+/* まぶた：ふだんは畳まれて見えない。合図で一度だけ、上から降りて瞬く。 */
+.eyelid {
+  transform-box: fill-box;
+  transform-origin: center top;
+  transform: scaleY(0);
+}
+
+.screen[data-phase="thanks"] .eyelid {
+  animation: haru-blink 460ms var(--ease-gentle) 900ms 1 both;
+}
+
+@keyframes haru-blink {
+  0%,
+  100% {
+    transform: scaleY(0);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.thanksText {
+  font-size: var(--text-title);
+  color: var(--color-text);
+  letter-spacing: 0.06em;
+}
+
+/* 一枚の葉が、ゆっくり落ちて、そっと消える */
+.leaf {
+  position: absolute;
+  top: 15%;
+  left: 50%;
+  z-index: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.screen[data-phase="thanks"] .leaf {
+  animation: leaf-fall 1700ms var(--ease-calm) 250ms 1 forwards;
+}
+
+@keyframes leaf-fall {
+  0% {
+    transform: translate(-50%, 0) rotate(-6deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.65;
+  }
+  78% {
+    opacity: 0.55;
+  }
+  100% {
+    transform: translate(calc(-50% - 24px), 188px) rotate(56deg);
+    opacity: 0;
+  }
+}

@@ -1,0 +1,302 @@
+/* 一枚のポスター。home / result と同じ朝の世界（Morning Blue）で、絵本のように統一。 */
+.screen {
+  position: relative;
+  max-width: var(--content-max);
+  min-height: 100%;
+  margin: 0 auto;
+  overflow-x: hidden;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  background:
+    radial-gradient(
+      130% 40% at 50% 2%,
+      rgba(255, 250, 234, 0.42) 0%,
+      rgba(255, 250, 234, 0) 60%
+    ),
+    linear-gradient(180deg, #dbe9f5 0%, #e7f1f9 50%, #eef5fb 100%);
+}
+
+/* ---------------- 上部の空気（木漏れ日＋淡い葉＋ごく弱い光の粒） ---------------- */
+
+.ambient {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  animation: fade-in 1200ms var(--ease-calm) both;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* 木漏れ日：上部にやわらかな光。ごくゆっくり呼吸する。 */
+.light {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(
+      116% 44% at 16% -6%,
+      rgba(255, 250, 230, 0.5) 0%,
+      rgba(255, 250, 230, 0) 46%
+    ),
+    radial-gradient(
+      92% 40% at 88% -4%,
+      rgba(214, 236, 250, 0.34) 0%,
+      rgba(214, 236, 250, 0) 52%
+    );
+  animation: glow-breathe 10s ease-in-out infinite;
+}
+
+@keyframes glow-breathe {
+  0%,
+  100% {
+    opacity: 0.85;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* 淡い葉っぱ：上の隅に、そっと。気付く人だけ気付くくらい。 */
+.leaf {
+  position: absolute;
+  height: auto;
+  opacity: 0.14;
+  filter: blur(0.4px);
+  pointer-events: none;
+  transform-origin: top center;
+  animation: leaf-drift 13s ease-in-out infinite;
+}
+
+.leafA {
+  top: -16px;
+  left: -18px;
+  width: 128px;
+  --rot: 18deg;
+  transform: rotate(18deg);
+}
+.leafB {
+  top: 12px;
+  right: -20px;
+  width: 150px;
+  opacity: 0.13;
+  --rot: -26deg;
+  transform: rotate(-26deg);
+  animation-delay: -5s;
+}
+.leafC {
+  top: 96px;
+  left: 30%;
+  width: 74px;
+  opacity: 0.09;
+  --rot: 8deg;
+  transform: rotate(8deg);
+  animation-delay: -9s;
+}
+
+@keyframes leaf-drift {
+  0%,
+  100% {
+    transform: rotate(var(--rot)) translateY(0);
+  }
+  50% {
+    transform: rotate(calc(var(--rot) + 3deg)) translateY(4px);
+  }
+}
+
+/* 光の粒 */
+.glints {
+  position: absolute;
+  inset: 0;
+}
+
+.glintWrap {
+  position: absolute;
+  will-change: transform;
+}
+
+.glint {
+  display: block;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 252, 242, 1) 0%,
+    rgba(255, 246, 224, 0.7) 40%,
+    rgba(255, 244, 220, 0) 72%
+  );
+  opacity: 0;
+  will-change: transform, opacity;
+  animation-name: glint-rise;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+@keyframes glint-rise {
+  0% {
+    opacity: 0;
+    transform: translateY(0) scale(0.5);
+  }
+  20% {
+    opacity: 1;
+  }
+  70% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-140px) scale(1.15);
+  }
+}
+
+.back {
+  position: absolute;
+  top: var(--safe-top);
+  left: var(--space-2);
+  z-index: 2;
+  min-width: var(--tap-min);
+  min-height: var(--tap-min);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: transparent;
+  color: var(--color-text-soft);
+  font-size: var(--text-title);
+  cursor: pointer;
+  animation: fade-in 1200ms var(--ease-calm) both;
+}
+
+/* ---------------- ポスター本体（重心を中央へ） ---------------- */
+
+.poster {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center; /* 全体の重心を中央へ */
+  padding: calc(var(--safe-top) + var(--space-5)) var(--space-5)
+    calc(var(--safe-bottom) + var(--space-5));
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.eyebrow {
+  font-family: var(--font-rounded);
+  font-size: var(--text-caption);
+  font-weight: 500;
+  color: var(--color-text-muted);
+  letter-spacing: 0.22em;
+  animation: rise-in 800ms var(--ease-calm) both;
+  animation-delay: 140ms;
+}
+
+/* 主役：朝の情景イラスト。横幅いっぱい近く・大きく・絵本の一場面のように。 */
+.illustration {
+  margin: var(--space-5) 0 0;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  box-shadow:
+    0 20px 48px rgba(84, 118, 148, 0.18),
+    0 5px 16px rgba(84, 118, 148, 0.08);
+  animation: rise-in 1000ms var(--ease-calm) both;
+  animation-delay: 280ms;
+}
+
+.illustration img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ---------------- 誘いの言葉（情景と一体化・近づける） ---------------- */
+
+.words {
+  text-align: center;
+  margin-top: var(--space-4); /* イラストへ近づける */
+  animation: rise-in 900ms var(--ease-calm) both;
+  animation-delay: 460ms;
+}
+
+.title {
+  /* 読点のあとで2行に（TSXで \n を挿入）。ポスターらしい大きさを保つ。 */
+  white-space: pre-line;
+  font-family: var(--font-rounded);
+  font-size: var(--text-display);
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: 0.01em;
+  /* home/result と同じ Morning のインクブルー */
+  color: #3f5f88;
+}
+
+.desc {
+  margin-top: var(--space-3);
+  white-space: pre-line;
+  font-size: var(--text-lead);
+  line-height: 1.85;
+  letter-spacing: 0.02em;
+  color: var(--color-text-soft);
+}
+
+/* ---------------- 足もと（ハル＋できたよ・詰めて中央へ） ---------------- */
+
+.foot {
+  align-self: stretch;
+  margin-top: var(--space-6);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+  animation: rise-in 900ms var(--ease-calm) both;
+  animation-delay: 640ms;
+}
+
+.haru {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.haruWord {
+  font-family: var(--font-rounded);
+  font-size: var(--text-body);
+  color: #3f5f88;
+  letter-spacing: 0.06em;
+}
+
+/* 動きを減らす設定では演出をやめて即表示（安心を最優先）。 */
+@media (prefers-reduced-motion: reduce) {
+  .ambient,
+  .light,
+  .leaf,
+  .back,
+  .eyebrow,
+  .illustration,
+  .words,
+  .foot {
+    animation: none !important;
+  }
+}

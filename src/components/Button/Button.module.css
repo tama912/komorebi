@@ -1,0 +1,58 @@
+.button {
+  /* タップターゲットは 44px 以上を維持 */
+  min-height: var(--tap-min);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+
+  padding: var(--space-4) var(--space-6);
+  border: none;
+  border-radius: var(--radius-pill);
+  font-size: var(--text-lead);
+  font-weight: 600;
+  letter-spacing: var(--tracking-wide);
+  cursor: pointer;
+
+  transition: transform var(--duration-fast) var(--ease-gentle),
+    box-shadow var(--duration-fast) var(--ease-gentle),
+    opacity var(--duration-fast) var(--ease-gentle);
+}
+
+.button:active {
+  transform: scale(0.97);
+}
+
+.button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.fullWidth {
+  width: 100%;
+}
+
+/* Primary — 重要なボタン。朝の空の色でそっと目立つ。 */
+.primary {
+  background: linear-gradient(
+    180deg,
+    var(--color-primary) 0%,
+    var(--color-primary-strong) 100%
+  );
+  color: var(--color-text-on-primary);
+  box-shadow: var(--shadow-card);
+}
+
+/* Soft — 二次的な操作。主張しすぎない。 */
+.soft {
+  background: var(--color-surface);
+  color: var(--color-primary-strong);
+  box-shadow: var(--shadow-soft);
+}
+
+/* Ghost — 一番静かな操作。「あとで」など。 */
+.ghost {
+  background: transparent;
+  color: var(--color-text-soft);
+  box-shadow: none;
+}

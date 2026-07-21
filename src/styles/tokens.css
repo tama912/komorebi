@@ -1,0 +1,128 @@
+/**
+ * komorebi — Design Tokens
+ *
+ * Design Bible を単一の変数群に落とし込む。
+ * 色・余白・角丸・影・モーション・タイポは必ずここを参照する。
+ * 生の値をコンポーネントに直書きしない（世界観を一箇所で守るため）。
+ */
+
+:root {
+  /* ---------------------------------------------------------------- */
+  /* Color — 朝・木漏れ日・空気感                                        */
+  /* 真っ黒・原色は使わない。透明感と余白を優先する。                      */
+  /* ---------------------------------------------------------------- */
+
+  /* Primary — Morning Blue（ブランドを象徴する青） */
+  --color-primary: #6f9fc4;
+  --color-primary-soft: #a7c6de;
+  --color-primary-tint: #e8f1f7;
+  --color-primary-strong: #56809f;
+
+  /* Secondary — Leaf Green（植物・安心感） */
+  --color-leaf: #8fb98a;
+  --color-leaf-soft: #bcd6b8;
+  --color-leaf-tint: #eef4ec;
+
+  /* Accent — Morning Light（朝日・木漏れ日） */
+  --color-light: #f5e2b3;
+  --color-light-soft: #faf0d6;
+  --color-light-glow: #fdf6e6;
+
+  /* Background — Morning White（柔らかい白） */
+  --color-bg: #f7fafb;
+  --color-bg-warm: #fbfaf6;
+  --color-surface: #ffffff;
+  --color-surface-glass: rgba(255, 255, 255, 0.72);
+  --color-surface-veil: rgba(255, 255, 255, 0.55);
+
+  /* Text — Dark Navy（真っ黒は使わない） */
+  --color-text: #34424f;
+  --color-text-soft: #5c6a77;
+  --color-text-muted: #8c98a3;
+  --color-text-on-primary: #ffffff;
+
+  /* Line / hairline */
+  --color-hairline: rgba(52, 66, 79, 0.08);
+
+  /* ---------------------------------------------------------------- */
+  /* Space — 8pt グリッド。余白を大胆に。                                */
+  /* ---------------------------------------------------------------- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+
+  /* ---------------------------------------------------------------- */
+  /* Radius — カードは丸みを持たせる                                     */
+  /* ---------------------------------------------------------------- */
+  --radius-sm: 12px;
+  --radius-md: 18px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+  --radius-pill: 999px;
+
+  /* ---------------------------------------------------------------- */
+  /* Shadow — 影は柔らかく                                              */
+  /* ---------------------------------------------------------------- */
+  /* 境界線ではなく、空気に浮いているような柔らかい影（拡散＋淡い二層）。 */
+  --shadow-soft: 0 10px 30px rgba(84, 118, 148, 0.08),
+    0 2px 8px rgba(84, 118, 148, 0.04);
+  --shadow-card: 0 14px 38px rgba(84, 118, 148, 0.1),
+    0 3px 10px rgba(84, 118, 148, 0.05);
+  --shadow-float: 0 18px 46px rgba(84, 118, 148, 0.14),
+    0 4px 12px rgba(84, 118, 148, 0.06);
+
+  /* ---------------------------------------------------------------- */
+  /* Motion — 速く動かさない。フェード。ゆっくり。                        */
+  /* ---------------------------------------------------------------- */
+  --ease-calm: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --ease-gentle: cubic-bezier(0.4, 0, 0.2, 1);
+  /* 呼吸：両端でゆるやかに緩む（吸い切り・吐き切りが自然に止まる） */
+  --ease-breath: cubic-bezier(0.42, 0, 0.58, 1);
+  --duration-fast: 240ms;
+  --duration-base: 420ms;
+  --duration-slow: 680ms;
+  --duration-breath: 4600ms; /* 木漏れ日・呼吸のようなループ */
+
+  /* ---------------------------------------------------------------- */
+  /* Typography — 短く。余白を大切に。読みやすさ最優先。                  */
+  /* ---------------------------------------------------------------- */
+  --font-sans: -apple-system, BlinkMacSystemFont, "Hiragino Sans",
+    "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Segoe UI", sans-serif;
+
+  /* タイトル/ロゴ専用の、ほんの少し丸みのある上質フォント（アクセント限定）。
+     Latin=SF Pro Rounded(ui-rounded)、日本語=ヒラギノ丸ゴ。
+     本文・数値には使わない（可読性・信頼感を優先）。 */
+  --font-rounded: ui-rounded, "SF Pro Rounded", "Hiragino Maru Gothic ProN",
+    "Hiragino Sans", "Noto Sans JP", sans-serif;
+
+  --text-caption: 13px;
+  --text-body: 16px;
+  --text-lead: 18px;
+  --text-title: 24px;
+  --text-display: 32px;
+  --text-hero: 40px;
+
+  --leading-tight: 1.3;
+  --leading-body: 1.7;
+  --tracking-wide: 0.04em;
+
+  /* ---------------------------------------------------------------- */
+  /* Layout                                                           */
+  /* ---------------------------------------------------------------- */
+  --content-max: 480px; /* スマホ最優先。読みやすい一列幅。 */
+
+  /* iOS セーフエリア */
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+
+  /* タップターゲット下限 */
+  --tap-min: 44px;
+}

@@ -1,0 +1,39 @@
+.haru {
+  display: inline-block;
+  line-height: 0;
+  pointer-events: none;
+  /* 静的な拡大率（呼吸アニメとは別レイヤーで持つ） */
+  transform: scale(var(--haru-scale, 1));
+  transform-origin: center bottom;
+}
+
+.img {
+  display: block;
+  width: 100%;
+  height: auto;
+  /* 足元（前足）を接地させ、胸だけがそっと動くように */
+  transform-origin: center bottom;
+}
+
+/* 呼吸アニメーション：非常に控えめ。胸だけが少し上下する。揺らさない。 */
+.breathing {
+  animation: haru-breathing var(--duration-breath, 4600ms) var(--ease-breath, ease-in-out)
+    infinite;
+}
+
+@keyframes haru-breathing {
+  0%,
+  100% {
+    transform: translateY(0) scaleY(1);
+  }
+  50% {
+    transform: translateY(-1.2%) scaleY(1.02);
+  }
+}
+
+/* 動きを抑えたい人には敬意を払う */
+@media (prefers-reduced-motion: reduce) {
+  .breathing {
+    animation: none;
+  }
+}

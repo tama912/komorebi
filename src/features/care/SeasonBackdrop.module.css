@@ -1,0 +1,109 @@
+/* 背景装飾。柔らかなMorning Blue のグラデーション＋ごく弱い木漏れ日＋淡い葉だけ。 */
+.backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: linear-gradient(180deg, #dbe9f5 0%, #e7f1f9 52%, #eef5fb 100%);
+  animation: backdrop-in 1200ms var(--ease-calm) both;
+}
+
+@keyframes backdrop-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* ごく弱い木漏れ日。上部にやわらかく、ゆっくり呼吸する。 */
+.light {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(
+      116% 42% at 18% -8%,
+      rgba(255, 250, 230, 0.4) 0%,
+      rgba(255, 250, 230, 0) 46%
+    ),
+    radial-gradient(
+      90% 38% at 86% -4%,
+      rgba(214, 236, 250, 0.28) 0%,
+      rgba(214, 236, 250, 0) 52%
+    );
+  animation: backdrop-breathe 11s ease-in-out infinite;
+}
+
+@keyframes backdrop-breathe {
+  0%,
+  100% {
+    opacity: 0.82;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* 淡い葉。非常に薄く（主役を邪魔しない）。 */
+.leaf {
+  position: absolute;
+  height: auto;
+  opacity: 0.07;
+  filter: blur(0.5px);
+  transform-origin: top center;
+  animation: leaf-drift 14s ease-in-out infinite;
+}
+
+.leafA {
+  top: -14px;
+  left: -20px;
+  width: 130px;
+  --rot: 16deg;
+  transform: rotate(16deg);
+}
+.leafB {
+  top: 10px;
+  right: -22px;
+  width: 152px;
+  opacity: 0.06;
+  --rot: -24deg;
+  transform: rotate(-24deg);
+  animation-delay: -5s;
+}
+.leafC {
+  top: 104px;
+  left: 28%;
+  width: 70px;
+  opacity: 0.05;
+  --rot: 8deg;
+  transform: rotate(8deg);
+  animation-delay: -9s;
+}
+
+@keyframes leaf-drift {
+  0%,
+  100% {
+    transform: rotate(var(--rot)) translateY(0);
+  }
+  50% {
+    transform: rotate(calc(var(--rot) + 3deg)) translateY(4px);
+  }
+}
+
+/* ---------------- 季節ごとの気配（将来の拡張点） ----------------
+   いまは spring（淡い若葉＝既定）。ここを増やすだけで季節を切り替えられる。
+   例：
+   .backdrop[data-season="autumn"] .leaf { filter: sepia(0.5) hue-rotate(-25deg) blur(0.5px); }
+   .backdrop[data-season="winter"] .leaf { opacity: 0.03; }
+   .backdrop[data-season="rain"]   .light { opacity: 0.6; }
+*/
+
+@media (prefers-reduced-motion: reduce) {
+  .backdrop,
+  .light,
+  .leaf {
+    animation: none !important;
+  }
+}
